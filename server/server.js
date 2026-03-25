@@ -44,17 +44,23 @@ mongoose.connect(process.env.MONGODB_URL)
 // Import routes
 const authRoutes = require('./routes/authRoutes');
 const productRoutes = require('./routes/productRoutes');
+const orderRoutes = require('./routes/orderRoutes');
 const adminAuthRoutes = require('./routes/adminAuthRoutes');
 const adminProductRoutes = require('./routes/adminProductRoutes');
 const adminCustomerRoutes = require('./routes/adminCustomerRoutes');
+const adminOrderRoutes = require('./routes/adminOrderRoutes');
+const adminDashboardRoutes = require('./routes/adminDashboardRoutes');
 
 
 // Use routes
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
+app.use('/api/orders', orderRoutes);
 app.use('/api/admin/auth', adminAuthRoutes);
 app.use('/api/admin/products', adminProductRoutes);
 app.use('/api/admin/customers', adminCustomerRoutes);
+app.use('/api/admin/orders', adminOrderRoutes);
+app.use('/api/admin/dashboard', adminDashboardRoutes);
 
 
 // ← ADD THIS BLOCK
@@ -117,20 +123,24 @@ httpServer.listen(PORT, () => {
   console.log(`\n📚 Available Routes:`);
   console.log(`   ✓ POST   /api/auth/register`);
   console.log(`   ✓ POST   /api/auth/login`);
+  console.log(`   ✓ POST   /api/auth/logout`);
   console.log(`   ✓ GET    /api/auth/profile`);
   console.log(`   ✓ GET    /api/auth/verify`);
   console.log(`   ✓ GET    /api/products`);
   console.log(`   ✓ GET    /api/products/:id`);
   console.log(`   ✓ GET    /api/products/filters/metadata`);
-  console.log(`   ✓ POST   /api/products (admin)`);
-  console.log(`   ✓ PUT    /api/products/:id (admin)`);
-  console.log(`   ✓ DELETE /api/products/:id (admin)`);
-  console.log(`\n✅ Setup complete! You're ready to go.\n`);
+  console.log(`   ✓ POST   /api/orders`);
+  console.log(`   ✓ GET    /api/orders`);
+  console.log(`   ✓ GET    /api/orders/:id`);
+  console.log(`   ✓ GET    /api/admin/dashboard`);
+  console.log(`   ✓ GET    /api/admin/orders`);
+  console.log(`   ✓ PUT    /api/admin/orders/:id`);
+  console.log(`   ✓ GET    /api/admin/products`);
+  console.log(`   ✓ POST   /api/admin/products`);
+  console.log(`   ✓ PUT    /api/admin/products/:id`);
+  console.log(`   ✓ DELETE /api/admin/products/:id`);
   console.log(`   ✓ GET    /api/admin/customers`);
-  console.log(`   ✓ POST   /api/admin/customers (admin)`);
-  console.log(`   ✓ GET    /api/admin/customers/:id (admin)`);
-  console.log(`   ✓ PUT    /api/admin/customers/:id (admin)`);
-  console.log(`   ✓ DELETE /api/admin/customers/:id (admin)`);
+  console.log(`\n✅ Setup complete! You're ready to go.\n`);
 
 });
 

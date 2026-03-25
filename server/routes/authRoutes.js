@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const { registerUser, loginUser, getProfile } = require('../controllers/authController');
 const { protect } = require('../middleware/auth');
+const { apiLimiter } = require('../middleware/rateLimiter');
 
 // @route   POST /api/auth/register
 // @desc    Register new user
@@ -44,6 +45,16 @@ router.get('/verify', protect, async (req, res) => {
       message: 'Server error in token verification'
     });
   }
+});
+
+// @route   POST /api/auth/logout
+// @desc    Logout user (client-side token invalidation)
+// @access  Private
+router.post('/logout', apiLimiter, protect, (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'Logged out successfully'
+  });
 });
 
 // @route   GET /api/auth/test
